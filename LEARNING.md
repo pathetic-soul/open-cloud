@@ -1,0 +1,17 @@
+# Learning log
+
+Three lines a day, written before the day's last commit:
+
+1. **Built:** what works now that didn't this morning.
+2. **Surprised:** what behaved differently from what I expected, and why.
+3. **Explain:** one idea from today, in words a friend would understand.
+
+Newest day at the top.
+
+---
+
+## Day 1 · Tue 29 Dec 2026
+
+- **Built:** A public AGPL-3.0 repo where a gitleaks pre-commit hook refuses secrets before they become commits, `main` can't be deleted or force-pushed, and the 60-day plan is tracked as 6 release milestones and 60 issues.
+- **Surprised:** `pre-commit run --all-files` said "Passed" while scanning only `LICENSE`, because it checks tracked files only; `gitleaks dir .` was needed to scan the new, untracked ones. Also, a `git push` from the wrong folder targets whatever remote that folder has, so I check `git remote -v` before pushing.
+- **Explain:** A program listening on `127.0.0.1` is like a phone that only takes calls from inside the house; one on `0.0.0.0` takes calls from anyone on the Wi-Fi. That's why port 3000 is open to my network today and Postgres on 5432 isn't.

@@ -1,0 +1,30 @@
+# Machine-specific facts: drive IDs, audit output, test logs. Never published.
+private/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pass
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# Node
+node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/test-results/
+apps/web/playwright-report/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

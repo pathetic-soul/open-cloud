@@ -1,0 +1,20 @@
+name: Feature idea
+description: Suggest something the cloud should do
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+  - type: textarea
+    id: risk
+    attributes:
+      label: Privacy or safety impact
+      description: Does this expose anything beyond Tailscale, store new personal data, or let automation act without approval?

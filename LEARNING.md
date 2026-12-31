@@ -10,6 +10,12 @@ Newest day at the top.
 
 ---
 
+## Day 2 · Wed 30 Dec 2026
+
+- **Built:** The vault drive has a permanent name that survives re-plugging, a recorded health baseline (PASSED, 0 media errors, 24% worn), and a full read of all 512 GB with zero errors.
+- **Surprised:** The "new" drive is a second-hand OEM laptop SSD with 97.6 TB already written, and its health was invisible until I turned off UAS for the enclosure. Also, Ubuntu 26.04's `dd` is a Rust rewrite that fails with direct I/O here; `gnudd` worked.
+- **Explain:** `/dev/sda` is like a seat number given out in arrival order, so the same drive can sit elsewhere tomorrow; `/dev/disk/by-id/` is its name tag, built from model and serial, so scripts always find the right drive.
+
 ## Day 1 · Tue 29 Dec 2026
 
 - **Built:** A public AGPL-3.0 repo where a gitleaks pre-commit hook refuses secrets before they become commits, `main` can't be deleted or force-pushed, and the 60-day plan is tracked as 6 release milestones and 60 issues.

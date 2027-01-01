@@ -54,20 +54,20 @@ Report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
 
 ## Hardware it is built and tested on
 
-A laptop with an i5-13420H, 64 GB RAM and an RTX 4050 (6 GB), running Ubuntu, with a 512 GB NVMe SSD in a USB enclosure as the vault. Anything similar with Docker, systemd and a spare drive should work. The guide says where your numbers differ.
+A laptop with an i5-13420H, 64 GB RAM and an RTX 4050 (6 GB), running Ubuntu, with a 512 GB NVMe SSD in a USB enclosure as the vault. Anything similar with Docker, systemd and a spare drive should work. [docs/hardware.md](docs/hardware.md) records the exact drive, its health baseline and the quirks found on the way.
 
-Other graphics cards, or none: `pc-hw` (from v0.3) detects NVIDIA, AMD and Intel cards and picks Immich's backend and the AI models that fit the card's memory. From v1.0, `docs/HARDWARE.md` lists what is tested on real hardware and what is only checked in CI.
+Other graphics cards, or none: `pc-hw` (from v0.3) detects NVIDIA, AMD and Intel cards and picks Immich's backend and the AI models that fit the card's memory. From v1.0, [docs/hardware.md](docs/hardware.md) also lists what is tested on real hardware and what is only checked in CI.
 
 ## Repository layout
 
 | Path | What |
 |---|---|
-| `apps/` | Python services (uv workspace) and the Next.js web app |
+| `apps/` | Python services in one uv workspace (`api`, `monitor` so far) and, later, the Next.js web app |
 | `deploy/` | systemd units, Caddyfile, Compose stacks, host scripts |
 | `docs/` | Decisions, runbooks and release notes |
 | `examples/` | Sample apps and API examples, run by CI |
 | `scripts/` | Deploy, backup, restore and test helpers |
-| `tests/` | Repo-wide tests |
+| `tests/` | Repo-wide tests, such as the rule that every container port binds to `127.0.0.1` |
 
 ## License
 

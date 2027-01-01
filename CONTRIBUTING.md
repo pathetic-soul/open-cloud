@@ -25,7 +25,15 @@ Some tests need Docker. Tests that need the real encrypted vault or a GPU are sk
 2. Write the test first, then the code.
 3. Commit with [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), for example `fix(files): keep etag on range responses`.
 4. Add a line to `CHANGELOG.md` under `[Unreleased]`.
-5. Open a pull request. CI must be green: ruff, tests and the gitleaks secret scan.
+5. Run what CI runs before you push:
+
+   ```bash
+   uv sync --all-packages --frozen
+   uv run ruff check . && uv run ruff format --check .
+   uv run pytest
+   ```
+
+6. Open a pull request. Both CI jobs must be green before it can merge: `checks` (ruff and tests) and `secrets` (gitleaks).
 
 ## License
 

@@ -1,7 +1,11 @@
-# Day 1: only the secret scan. Day 3 adds ruff.
-# `pre-commit autoupdate` moves this to the newest gitleaks release later.
 repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+    rev: v8.30.0
     hooks:
       - id: gitleaks

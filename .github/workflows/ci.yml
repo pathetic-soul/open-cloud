@@ -1,5 +1,5 @@
-# Day 1: scan the whole history for secrets on every push and PR.
-# Day 3 adds the lint and test job.
+# Every push to main and every PR: lint and test, and scan the whole history for secrets.
+# Both jobs are required checks on main (day 3, step 8).
 name: ci
 
 on:
@@ -11,6 +11,16 @@ permissions:
   contents: read
 
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync --all-packages --frozen   # fails if uv.lock is out of date
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+
   secrets:
     runs-on: ubuntu-latest
     steps:

@@ -10,6 +10,12 @@ Newest day at the top.
 
 ---
 
+## Day 3 · Thu 31 Dec 2026
+
+- **Built:** A uv workspace with two packages and one lockfile, ruff and gitleaks in pre-commit, a test that fails the build if any container port listens beyond `127.0.0.1`, and a two-job CI with Dependabot watching dependencies and actions.
+- **Surprised:** `pre-commit autoupdate` moved gitleaks backwards, from v8.30.1 to v8.30.0, because it only follows annotated release tags; "update" doesn't always mean newer, so I read the diff. Also, pytest with no tests exits with code 5, which CI counts as a failure, while "1 skipped" passes.
+- **Explain:** A lockfile is a shopping list with exact brands and sizes instead of "some milk", so anyone who follows it, including CI, ends up with exactly the same setup as my laptop.
+
 ## Day 2 · Wed 30 Dec 2026
 
 - **Built:** The vault drive has a permanent name that survives re-plugging, a recorded health baseline (PASSED, 0 media errors, 24% worn), and a full read of all 512 GB with zero errors.

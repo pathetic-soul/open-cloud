@@ -1,0 +1,17 @@
+[project]
+name = "pc-monitor"
+version = "0.1.0"
+description = "Health monitor that works while the vault is locked"
+readme = "README.md"
+authors = [
+    { name = "pathetic-soul", email = "273423970+pathetic-soul@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+pc-monitor = "pc_monitor:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"

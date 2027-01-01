@@ -1,0 +1,32 @@
+[project]
+name = "open-cloud"
+version = "0.1.0"
+description = "A private cloud for one household, built in public"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "apps/api",
+    "apps/monitor",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.5",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["apps/api/src", "apps/monitor/src", "apps/hw/src", "apps/helper/src", "apps/mcp/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]   # errors, pyflakes, import order, modern syntax
+ignore = ["E501"]                # the formatter wraps code; long SQL strings are fine
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
